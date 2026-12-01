@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -61,7 +62,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: CleanerService.running ? "hourglass_top" : "cleaning_services"
                 color: CleanerService.running ? "#FF9800" : Theme.primary
                 size: root.iconSize
@@ -81,7 +82,7 @@ PluginComponent {
         Column {
             spacing: 2
 
-            DankIcon {
+            DIcon {
                 name: CleanerService.running ? "hourglass_top" : "cleaning_services"
                 color: CleanerService.running ? "#FF9800" : Theme.primary
                 size: root.iconSize
