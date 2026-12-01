@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Column {
     id: root
@@ -26,7 +27,7 @@ Column {
         return palette[index % palette.length];
     }
 
-    DankTabBar {
+    DTabBar {
         id: tabBar
         width: parent.width - Theme.spacingS * 2
         anchors.horizontalCenter: parent.horizontalCenter
@@ -83,7 +84,7 @@ Column {
                         }
                     }
 
-                    DankButton {
+                    DButton {
                         id: cleanButton
                         text: CleanerService.running ? "Working..." : "Clean Now"
                         iconName: "auto_fix_high"
@@ -163,7 +164,7 @@ Column {
                 width: parent.width
                 spacing: Theme.spacingS
 
-                DankButton {
+                DButton {
                     id: rescanButton
                     text: "Rescan"
                     iconName: "refresh"
@@ -237,14 +238,14 @@ Column {
                         spacing: Theme.spacingXS
                         anchors.verticalCenter: parent.verticalCenter
 
-                        DankButton {
+                        DButton {
                             visible: CleanerService.diskScopeStack.length > 0
                             text: "Back"
                             iconName: "arrow_back"
                             enabled: !CleanerService.running
                             onClicked: CleanerService.drillBack()
                         }
-                        DankButton {
+                        DButton {
                             text: "Analyze"
                             iconName: "refresh"
                             enabled: !CleanerService.running
@@ -545,7 +546,7 @@ Column {
                         }
                     }
 
-                    DankButton {
+                    DButton {
                         id: dockerRefreshBtn
                         text: "Refresh"
                         iconName: "refresh"
@@ -643,25 +644,25 @@ Column {
                         width: parent.width
                         spacing: Theme.spacingS
 
-                        DankButton {
+                        DButton {
                             text: "Containers"
                             iconName: "stop_circle"
                             enabled: !CleanerService.running
                             onClicked: CleanerService.dockerPruneContainers(function() {})
                         }
-                        DankButton {
+                        DButton {
                             text: "Images"
                             iconName: "image"
                             enabled: !CleanerService.running
                             onClicked: CleanerService.dockerPruneImages(function() {})
                         }
-                        DankButton {
+                        DButton {
                             text: "Volumes"
                             iconName: "folder"
                             enabled: !CleanerService.running
                             onClicked: CleanerService.dockerPruneVolumes(function() {})
                         }
-                        DankButton {
+                        DButton {
                             text: "Build cache"
                             iconName: "build"
                             enabled: !CleanerService.running
@@ -676,7 +677,7 @@ Column {
                         color: Theme.surfaceVariantText
                     }
 
-                    DankButton {
+                    DButton {
                         text: "System prune"
                         iconName: "delete_sweep"
                         enabled: !CleanerService.running
